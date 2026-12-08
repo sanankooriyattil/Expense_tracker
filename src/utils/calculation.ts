@@ -1,4 +1,4 @@
-import type { Transaction, TransactionType } from "../src/types/types";
+import type { Transaction, TransactionType } from "../types/types";
 function calculateTotal(transactions: Transaction[],type:TransactionType): number {
     const filteredTransactions = transactions.filter(
   (transaction) => transaction.type === type

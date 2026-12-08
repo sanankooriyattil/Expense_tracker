@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import AddTransactionForm from "./features/AddTransactionForm";
 import type { Transaction } from "./types/types.ts";
-import { calculateTotal } from "../utils/calculation";
+import { calculateTotal } from "./utils/calculation.ts";
 import TransactionHistory from "./features/TransactionHistory";
+import { getTransactions, saveTransactions } from "./utils/storage.ts";
 
 import "./styles/App.css";
 import "./styles/index.css";
@@ -11,13 +12,18 @@ import "./styles/dashboard.css";
 import "./styles/history.css";
 
 function App() {
-  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[]>(
+    () => getTransactions()
+);
   function handleAddTransaction(newTransaction: Transaction) {
     setTransactions((previousTransactions) => [
       ...previousTransactions,
       newTransaction,
     ]);
   }
+    useEffect(() => {
+        saveTransactions(transactions);
+    }, [transactions]);
   const totalIncome = calculateTotal(transactions, "income");
   const totalExpenses = calculateTotal(transactions, "expense");
   const balance = totalIncome - totalExpenses;
