@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { TransactionFormData, TransactionType, Transaction } from "../types/types.ts";
 import { categories } from "../constants/categories";
-import type { FormEvent } from "react";
+import type { SubmitEvent } from "react";
 
 function getTodayDate(): string {
     const today = new Date();
@@ -34,7 +34,7 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
     const filteredCategories = categories.filter(
         (category) => category.type === formData.type
     );
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    function handleSubmit(event: SubmitEvent<HTMLFormElement> ) {
         event.preventDefault();
         const amount = Number(formData.amount);
         const newErrors = {
@@ -82,49 +82,55 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
     }
 
 
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement| HTMLTextAreaElement | HTMLSelectElement>) => {
+       const { name, value } = event.target;
+ 
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value,
+        }));
+    }
+
     return (
-        <form onSubmit={handleSubmit}>
+        <form className="transaction-form" onSubmit={handleSubmit}>
             <h2>Add Transaction</h2>
+            <div className="field-row">
+        <div className="form-field">
+          <label htmlFor="amount">Amount</label>
             <input
                 type="number"
+                name="amount"
                 value={formData.amount}
                 className={errors.amount ? "input-error" : ""}
-                onChange={(event) => {
-                    setFormData((previousData) => ({
-                        ...previousData,
-                        amount: event.target.value
-                    }));
-                }
-                }
+                onChange={handleInputChange}
             />
             {errors.amount && (
                 <p className="error-message">{errors.amount}</p>
             )}
-
+        </div>
+        <div className="form-field">
+          <label htmlFor="type">Type</label>
             <select
-
+                id="type"
                 value={formData.type}
-                onChange={(event) => {
-                    setFormData((previousData) => ({
-                        ...previousData,
-                        type: event.target.value as TransactionType,
-                        categoryId: "",
-                    }));
-                }}
+                onChange={handleInputChange}
+                name="type"
             >
                 <option value="income">Income</option>
                 <option value="expense">Expense</option>
             </select>
+        </div>
+      </div>
+      <div className="field-row">
+      <div className="form-field">
+          <label htmlFor="category">Category</label>
             <select
+              id="category"
                 value={formData.categoryId}
                 className={errors.categoryId ? "input-error" : ""}
-                onChange={(event) => {
-
-                    setFormData((previousData) => ({
-                        ...previousData,
-                        categoryId: event.target.value,
-                    }));
-                }}>
+                onChange={handleInputChange}
+                name="categoryId"
+            >
 
                 <option value="">Select Category</option>
                 {filteredCategories.map((category) => (
@@ -137,32 +143,34 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
             {errors.categoryId && (
                 <p className="error-message">{errors.categoryId}</p>
             )}
+            </div>
+            <div className="form-field">
+                <label htmlFor="date">Date</label>
 
             <input
+                id="date"
                 type="date"
                 value={formData.date}
                 className={errors.date ? "input-error" : ""}
-                onChange={(event) => {
-                    setFormData((previousData) => ({
-                        ...previousData,
-                        date: event.target.value,
-                    }));
-                }}
+                onChange={handleInputChange}
+                name="date"
             />
             {errors.date && (
                 <p className="error-message">{errors.date}</p>
             )}
+            </div>
+            </div>
+            <div className="form-field">
+                <label htmlFor="description">Description</label>
+            
             <textarea
+                id="description"
                 value={formData.description}
-
-                onChange={(event) => {
-                    setFormData((previousData) => ({
-                        ...previousData,
-                        description: event.target.value,
-                    }));
-                }}
+                name="description"
+                onChange={handleInputChange}
                 placeholder="e.g. Lunch with friends"
             />
+            </div>
             <button type="submit">Add Transaction</button>
 
 
