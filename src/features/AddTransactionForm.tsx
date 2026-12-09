@@ -1,7 +1,10 @@
 import { useState } from "react";
-import type { TransactionFormData, TransactionType, Transaction } from "../types/types.ts";
+import type { TransactionFormData, Transaction } from "../types/types.ts";
 import { categories } from "../constants/categories";
 import type { SubmitEvent } from "react";
+import Input from "../components/ui/Input.tsx";
+import { validateTransaction } from "../utils/validation.ts";
+
 
 function getTodayDate(): string {
     const today = new Date();
@@ -34,29 +37,14 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
     const filteredCategories = categories.filter(
         (category) => category.type === formData.type
     );
-    function handleSubmit(event: SubmitEvent<HTMLFormElement> ) {
+    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        const amount = Number(formData.amount);
-        const newErrors = {
-            amount:
-                !Number.isFinite(amount) || amount <= 0
-                    ? "Please enter a valid amount"
-                    : "",
-
-            categoryId:
-                formData.categoryId === ""
-                    ? "Please select a category"
-                    : "",
-
-            date:
-                formData.date === ""
-                    ? "Please select a date"
-                    : "",
-        };
+        const newErrors = validateTransaction(formData);
         setErrors(newErrors);
         if (Object.values(newErrors).some((error) => error !== "")) {
             return;
         }
+        const amount = Number(formData.amount);
         const newTransaction: Transaction = {
             id: crypto.randomUUID(),
             type: formData.type,
@@ -82,9 +70,9 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
     }
 
 
-    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement| HTMLTextAreaElement | HTMLSelectElement>) => {
-       const { name, value } = event.target;
- 
+    const handleInputChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = event.target;
+
         setFormData((previousData) => ({
             ...previousData,
             [name]: value,
@@ -95,81 +83,71 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
         <form className="transaction-form" onSubmit={handleSubmit}>
             <h2>Add Transaction</h2>
             <div className="field-row">
-        <div className="form-field">
-          <label htmlFor="amount">Amount</label>
-            <input
-                type="number"
-                name="amount"
-                value={formData.amount}
-                className={errors.amount ? "input-error" : ""}
-                onChange={handleInputChange}
-            />
-            {errors.amount && (
-                <p className="error-message">{errors.amount}</p>
-            )}
-        </div>
-        <div className="form-field">
-          <label htmlFor="type">Type</label>
-            <select
-                id="type"
-                value={formData.type}
-                onChange={handleInputChange}
-                name="type"
-            >
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
-        </div>
-      </div>
-      <div className="field-row">
-      <div className="form-field">
-          <label htmlFor="category">Category</label>
-            <select
-              id="category"
-                value={formData.categoryId}
-                className={errors.categoryId ? "input-error" : ""}
-                onChange={handleInputChange}
-                name="categoryId"
-            >
-
-                <option value="">Select Category</option>
-                {filteredCategories.map((category) => (
-                    <option key={category.id} value={category.id}>
-                        {category.name}
-                    </option>
-
-                ))}
-            </select>
-            {errors.categoryId && (
-                <p className="error-message">{errors.categoryId}</p>
-            )}
+                <Input
+                    label="Amount"
+                    name="amount"
+                    type="number"
+                    value={formData.amount}
+                    placeholder="Enter amount"
+                    error={errors.amount}
+                    onChange={handleInputChange}
+                />
+                <div className="form-field">
+                    <label htmlFor="type">Type</label>
+                    <select
+                        id="type"
+                        value={formData.type}
+                        onChange={handleInputChange}
+                        name="type"
+                    >
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
             </div>
-            <div className="form-field">
-                <label htmlFor="date">Date</label>
+            <div className="field-row">
+                <div className="form-field">
+                    <label htmlFor="category">Category</label>
+                    <select
+                        id="category"
+                        value={formData.categoryId}
+                        className={errors.categoryId ? "input-error" : ""}
+                        onChange={handleInputChange}
+                        name="categoryId"
+                    >
 
-            <input
-                id="date"
-                type="date"
-                value={formData.date}
-                className={errors.date ? "input-error" : ""}
-                onChange={handleInputChange}
-                name="date"
-            />
-            {errors.date && (
-                <p className="error-message">{errors.date}</p>
-            )}
-            </div>
+                        <option value="">Select Category</option>
+                        {filteredCategories.map((category) => (
+                            <option key={category.id} value={category.id}>
+                                {category.name}
+                            </option>
+
+                        ))}
+                    </select>
+                    {errors.categoryId && (
+                        <p className="error-message">{errors.categoryId}</p>
+                    )}
+                </div>
+                    <Input
+                        label="Date"
+                        name="date"
+                        type="date"
+                        value={formData.date}
+                        error={errors.date}
+                        onChange={handleInputChange}
+                    />
+            
             </div>
             <div className="form-field">
                 <label htmlFor="description">Description</label>
-            
-            <textarea
-                id="description"
-                value={formData.description}
-                name="description"
-                onChange={handleInputChange}
-                placeholder="e.g. Lunch with friends"
-            />
+
+                <textarea
+                    id="description"
+                    value={formData.description}
+                    name="description"
+                    onChange={handleInputChange}
+                    placeholder="e.g. Lunch with friends"
+                />
             </div>
             <button type="submit">Add Transaction</button>
 
