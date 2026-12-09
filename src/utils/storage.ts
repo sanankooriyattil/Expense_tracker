@@ -1,14 +1,14 @@
 import type { Transaction } from "../types/types.ts";
-const STORAGE_KEY = "expense-tracker-transactions";
+const EXPENSE_TRANSACTIONS = "expense-tracker-transactions";
 function saveTransactions(transactions: Transaction[]): void {
     localStorage.setItem(
-        STORAGE_KEY,
+        EXPENSE_TRANSACTIONS,
         JSON.stringify(transactions)
     );
 }
 
 function getTransactions(): Transaction[] {
-    const storedTransactions = localStorage.getItem(STORAGE_KEY);
+    const storedTransactions = localStorage.getItem(EXPENSE_TRANSACTIONS);
 
     if (!storedTransactions) {
         return [];
