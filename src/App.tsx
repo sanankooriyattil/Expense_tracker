@@ -4,7 +4,8 @@ import type { Transaction } from "./types/types.ts";
 import { calculateTotal } from "./utils/calculation.ts";
 import TransactionHistory from "./features/TransactionHistory";
 import { getTransactions, saveTransactions } from "./utils/storage.ts";
-
+import DashboardHeader from "./features/DashboardHeader";
+import BalanceCard from "./features/BalanceCard";
 import "./styles/App.css";
 import "./styles/index.css";
 import "./styles/form.css";
@@ -12,50 +13,35 @@ import "./styles/dashboard.css";
 import "./styles/history.css";
 
 function App() {
-  const [transactions, setTransactions] = useState<Transaction[]>(
-    () => getTransactions()
-);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+
   function handleAddTransaction(newTransaction: Transaction) {
-    setTransactions((previousTransactions) => [
-      ...previousTransactions,
-      newTransaction,
-    ]);
+    const updatedTransactions = [...transactions, newTransaction];
+    setTransactions(updatedTransactions);
+    saveTransactions(updatedTransactions);
   }
-    useEffect(() => {
-        saveTransactions(transactions);
-    }, [transactions]);
+
+   useEffect(() => {
+        const storedTransactions = getTransactions();
+        setTransactions(storedTransactions);
+    }, []);
+
   const totalIncome = calculateTotal(transactions, "income");
   const totalExpenses = calculateTotal(transactions, "expense");
   const balance = totalIncome - totalExpenses;
   return (
-    <>
-      <div className="app-header">
-        <h1>Expense Tracker</h1>
-        <p>Manage your income, expenses, and stay on top of your finances.</p>
-      </div>
-      <div className="summary-grid">
-
-        <div className="summary-card">
-          <h3>Total Income</h3>
-          <p>₹{totalIncome}</p>
-        </div>
-
-        <div className="summary-card">
-          <h3>Total Expenses</h3>
-          <p>₹{totalExpenses}</p>
-        </div>
-
-        <div className="summary-card">
-          <h3>Balance</h3>
-          <p>₹{balance}</p>
-        </div>
-
-      </div>
+  <div className="app-container">
+      <DashboardHeader />
+      <BalanceCard
+        totalIncome={totalIncome}
+        totalExpenses={totalExpenses}
+        balance={balance}
+      />
 
       <AddTransactionForm onAddTransaction={handleAddTransaction} />
       <TransactionHistory transactions={transactions} />
 
-    </>
+  </div>
   );
 }
 

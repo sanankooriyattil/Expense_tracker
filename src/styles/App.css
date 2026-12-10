@@ -9,10 +9,10 @@ body {
 
 }
 .app-container {
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 1100px;
   margin: 0 auto;
-  padding: 40px 24px;
+  padding: 40px 0 64px; 
 }
 
 .input-error {
@@ -23,4 +23,80 @@ body {
   color: red;
   font-size: 12px;
   margin-top: 4px;
+}
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-item,
+.settings-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.nav-item.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.settings-button {
+  background: #f1f5f9;
+  padding: 12px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
 }

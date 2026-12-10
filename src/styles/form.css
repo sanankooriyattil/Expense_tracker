@@ -56,7 +56,7 @@
 .transaction-form input:focus,
 .transaction-form select:focus,
 .transaction-form textarea:focus {
-  border-color: #16a34a;
+  border-color:#3b82f6;
 }
 
 .transaction-form textarea {
@@ -78,8 +78,8 @@
   padding: 11px 20px;
   border: none;
   border-radius: 8px;
-  background: #15803d;
-  color: #ffffff;
+  background: #3b82f6;
+  color: white;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -87,7 +87,7 @@
 }
 
 .transaction-form button:hover {
-  background: #166534;
+  background:#1d4ed8;
 }
 
 /* Mobile */
