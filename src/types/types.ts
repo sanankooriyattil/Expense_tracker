@@ -13,6 +13,7 @@ export interface Transaction {
   categoryId: string;
   date: string;
   description?: string;
+  createdAt: number;
 }
 export interface TransactionFormData {
   type: TransactionType;

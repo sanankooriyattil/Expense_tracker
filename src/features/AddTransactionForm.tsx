@@ -52,6 +52,7 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
             categoryId: formData.categoryId,
             date: formData.date,
             description: formData.description,
+            createdAt: Date.now(),
         };
         onAddTransaction(newTransaction);
         setFormData({
