@@ -37,11 +37,20 @@
   flex-direction: column;
   gap: 5px;
 }
-
 .transaction-category {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
   font-weight: 600;
   color: #1f2937;
+}
+
+.transaction-category svg {
+  width: 18px;
+  height: 18px;
+  color: #6b7280;
+  flex-shrink: 0;
 }
 
 .transaction-description {

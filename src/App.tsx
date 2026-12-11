@@ -2,10 +2,8 @@ import { Routes, Route } from "react-router-dom";
 import { useState,useEffect } from "react";
 import Dashboard from "./features/Dashboard.tsx";
 import MainLayout from "./layouts/MainLayout.tsx";
-
 import type { Transaction } from "./types/types.ts";
 import { calculateTotal } from "./utils/calculation.ts";
-
 import { getTransactions, saveTransactions } from "./utils/storage.ts";
 import { sortTransactionsBylatest } from "./utils/transactionSorting.ts";
 
@@ -55,7 +53,8 @@ function App() {
         <Route
         path="/transactions"
         element={
-          <TransactionsPage/>
+          <TransactionsPage
+          transactions={sortedTransactions}/>
         }
         />
         <Route

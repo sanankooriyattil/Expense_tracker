@@ -10,7 +10,7 @@ function validateTransaction(
         const amount = Number(formData.amount);
             const newErrors = {
                 amount:
-                    !Number.isFinite(amount) || amount <= 0
+                    !Number.isFinite(amount) || amount < 0.01
                         ? "Please enter a valid amount"
                         : "",
     
