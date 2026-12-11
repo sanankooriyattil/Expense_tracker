@@ -2,6 +2,7 @@ import type { Transaction } from "../types/types";
 import AddTransactionForm from "./AddTransactionForm";
 import BalanceCard from "./BalanceCard";
 import TransactionHistory from "./TransactionHistory";
+import { useNavigate } from "react-router-dom";
  interface DashboardProps {
     transactions: Transaction[];
     onAddTransaction: (newTransaction: Transaction) => void;
@@ -17,6 +18,7 @@ function Dashboard({
   balance,
 }: DashboardProps) {
       const recentTransactions = transactions.slice(0, 5);
+      const navigate = useNavigate();
     return(
         <>
         <BalanceCard
@@ -28,6 +30,8 @@ function Dashboard({
         onAddTransaction={onAddTransaction}/>
         <TransactionHistory
         transactions={recentTransactions}/>
+        <button className="view-all-btn" onClick={()=> navigate("/transactions")}>
+            View All</button>
         </>
 
     );

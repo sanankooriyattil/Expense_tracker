@@ -81,10 +81,11 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
     }
 
     return (
-        <form className="transaction-form" onSubmit={handleSubmit}>
+        <form className="transaction-form" onSubmit={handleSubmit}noValidate>
             <h2>Add Transaction</h2>
             <div className="field-row">
-                <Input
+                <Input 
+                    className="amount-input"
                     label="Amount"
                     name="amount"
                     type="number"
@@ -92,6 +93,8 @@ function AddTransactionForm({ onAddTransaction }: AddTransactionFormProps) {
                     placeholder="Enter amount"
                     error={errors.amount}
                     onChange={handleInputChange}
+                    min={0.01}
+                    step={0.01}
                 />
                 <div className="form-field">
                     <label htmlFor="type">Type</label>
