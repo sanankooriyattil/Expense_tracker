@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 import {
   Wallet,
   LayoutDashboard,
@@ -17,20 +18,28 @@ function DashboardHeader() {
       </div>
 
       <nav className="desktop-nav">
-        <button className="nav-item active" type="button">
+        <NavLink to="/" className={({ isActive }) =>
+          isActive ? "nav-item active" : "nav-item"}>
           <LayoutDashboard size={18} />
           Dashboard
-        </button>
+        </NavLink>
 
-        <button className="nav-item" type="button">
+        <NavLink
+          to="/transactions"
+          className={({ isActive }) =>
+            isActive ? "nav-item active" : "nav-item"
+          } >
           <List size={18} />
           Transactions
-        </button>
-
-        <button className="nav-item" type="button">
+        </NavLink>
+        <NavLink
+          to="/reports"
+          className={({ isActive }) =>
+            isActive ? "nav-item active" : "nav-item"
+          }>
           <ChartColumn size={18} />
           Reports
-        </button>
+        </NavLink>
       </nav>
 
       <button className="settings-button" type="button" aria-label="Settings">
