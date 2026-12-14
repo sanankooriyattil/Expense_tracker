@@ -95,6 +95,10 @@ body {
    appearance: textfield;
     -moz-appearance: textfield;
 }
+.view-all-container{
+  display:flex;
+  justify-content: center;
+}
 .view-all-btn {
   display: block;
   margin: 16px auto 0;
@@ -107,6 +111,9 @@ body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  text-decoration: none;
+  text-align: center;
+  display:inline-block;
 }
 
 .view-all-btn:hover {

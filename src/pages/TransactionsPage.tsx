@@ -1,5 +1,5 @@
 import type { Transaction } from "../types/types";
-import TransactionHistory from "./TransactionHistory";
+import TransactionHistory from "../features/TransactionHistory";
 interface TransactionPageProps{
     transactions:Transaction[];
 }

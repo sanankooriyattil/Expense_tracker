@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { TransactionFormData, Transaction } from "../types/types.ts";
-import { categories } from "../constants/categories";
+import { categories } from "../constants/categories.ts";
 import type { SubmitEvent } from "react";
 import Input from "../components/ui/Input.tsx";
 import { validateTransaction } from "../utils/validation.ts";
