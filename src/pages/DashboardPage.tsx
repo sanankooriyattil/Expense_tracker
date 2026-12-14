@@ -1,5 +1,5 @@
 import type { Transaction } from "../types/types";
-import AddTransactionForm from "./AddTransactionForm";
+import AddTransactionForm from "../features/TransactionForm";
 import BalanceCard from "../features/BalanceCard";
 import TransactionHistory from "../features/TransactionHistory";
 
