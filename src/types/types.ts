@@ -4,6 +4,7 @@ export interface TransactionCategory {
     id: string;
     name: string;
     type: TransactionType;
+    icon: string;
 
 }
 export interface Transaction {

@@ -5,6 +5,9 @@ interface InputProps {
     value: string;
     placeholder?: string;
     error?: string;
+    min?: number;
+    step?: number;
+    className?: string;
     onChange: (
     event: React.ChangeEvent<
         HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
@@ -14,9 +17,12 @@ interface InputProps {
 function Input({
     label,
     name,
+    min,
+    step,
     type = "text",
     value,
     placeholder,
+    className,
     error,
     onChange,
 }: InputProps) {
@@ -31,7 +37,9 @@ function Input({
                 value={value}
                 placeholder={placeholder}
                 onChange={onChange}
-                className={error ? "input-error" : ""}
+                min={min}
+                step={step}
+                className={`${className ?? ""} ${error ? "input-error" : ""}`}
             />
 
             {error && (
