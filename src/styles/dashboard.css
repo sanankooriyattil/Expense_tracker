@@ -1,0 +1,89 @@
+.balance-card {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.16);
+  margin-bottom: 24px;
+}
+
+.balance-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.balance-label {
+  font-size: 16px;
+  color: #dbeafe;
+  margin: 0 0 10px;
+}
+
+.balance-header h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.balance-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 15px;
+}
+
+.balance-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 28px 0;
+}
+
+.balance-breakdown {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.balance-item-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #dbeafe;
+}
+
+.income-label svg {
+  color: #86efac;
+}
+
+.expense-label svg {
+  color: #fca5a5;
+}
+
+.balance-item p {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 12px 0 0;
+}
+
+@media (max-width: 600px) {
+  .balance-card {
+    padding: 24px 20px;
+    border-radius: 16px;
+  }
+
+  .balance-header h2 {
+    font-size: 29px;
+  }
+
+  .balance-item p {
+    font-size: 19px;
+  }
+
+  .balance-breakdown {
+    gap: 12px;
+  }
+}
