@@ -1,5 +1,6 @@
 import type { Transaction } from "../types/types";
-import TransactionHistory from "../features/TransactionHistory";
+
+import TransactionFilters from "../features/TransactionFilters"
 interface TransactionPageProps{
     transactions:Transaction[];
 }
@@ -7,7 +8,8 @@ function TransactionsPage({transactions}:TransactionPageProps) {
   return (
     <div>
       <h2>All Transactions</h2>
-     <TransactionHistory transactions={transactions} />
+     
+     <TransactionFilters transactions={transactions} />
       
     </div>
   );

@@ -7,6 +7,7 @@ import { calculateTotal } from "./utils/calculation.ts";
 import { getTransactions, saveTransactions } from "./utils/storage.ts";
 import { sortTransactionsBylatest } from "./utils/transactionSorting.ts";
 
+import "./styles/filters.css";
 import "./styles/App.css";
 import "./styles/index.css";
 import "./styles/form.css";
