@@ -86,6 +86,62 @@ body {
   background: #f1f5f9;
   padding: 12px;
 }
+.settings-container {
+  position: relative;
+}
+
+.settings-button:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.settings-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 230px;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.settings-dropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #334155;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.settings-dropdown button:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dropdown-heading {
+  padding: 5px 10px;
+  margin: 4px 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 6px 0;
+}
 .amount-input::-webkit-inner-spin-button,
 .amount-input::-webkit-outer-spin-button {
     -webkit-appearance: none;
