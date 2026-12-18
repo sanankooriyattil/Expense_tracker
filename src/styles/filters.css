@@ -43,8 +43,6 @@
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
 }
 
-/* Reset button */
-
 .transaction-filters button {
   align-self: end;
   height: 44px;
@@ -64,7 +62,7 @@
   color: #ffffff;
 }
 
-/* Responsive layout */
+
 
 @media (max-width: 768px) {
   .transaction-filters {

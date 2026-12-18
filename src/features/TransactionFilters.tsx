@@ -73,6 +73,7 @@ function TransactionFilters({ transactions }: TransactionFiltersProps) {
                     <label htmlFor="type-filter">Transaction Type</label>
 
                     <select
+                        className="form-select"
                         id="type-filter"
                         value={selectedType}
                         onChange={handleTypeChange}
